@@ -1,0 +1,9 @@
+# Copy to config.yaml and set your paths:
+#   cp config.yaml.example config.yaml   (Linux/macOS)
+#   copy config.yaml.example config.yaml (Windows)
+
+# Dataset root (must contain images/ and labels/)
+dataset_root: /path/to/your/dataset
+
+# dataset.yaml path (class names from names:)
+dataset_yaml: /path/to/your/dataset/dataset.yaml

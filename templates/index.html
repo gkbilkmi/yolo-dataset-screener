@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dataset Browser</title>
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <div class="layout">
+      <aside class="sidebar panel">
+        <h1>数据集筛选</h1>
+        <label>
+          <span>数据集根目录</span>
+          <input id="rootInput" value="{{ default_root }}" />
+        </label>
+        <label>
+          <span>Split</span>
+          <select id="splitSelect">
+            <option value="all">all</option>
+          </select>
+        </label>
+        <label>
+          <span>文件名筛选</span>
+          <input id="queryInput" placeholder="输入文件名关键词" />
+        </label>
+        <label>
+          <span>类别筛选</span>
+          <select id="classSelect">
+            <option value="">全部</option>
+          </select>
+        </label>
+        <label class="checkbox-row">
+          <input id="hasLabelCheckbox" type="checkbox" />
+          <span>只看有标签</span>
+        </label>
+        <button id="loadBtn" class="load-btn">加载数据集</button>
+        <div id="datasetSummary" class="summary"></div>
+        <div id="selectionSummary" class="summary"></div>
+        <div class="button-col">
+          <button id="moveBtn" class="warning">移动到 pending</button>
+          <button id="deleteBtn" class="danger">删除图片和标签</button>
+        </div>
+      </aside>
+
+      <main class="content panel">
+        <div class="toolbar">
+          <label class="page-size-wrap">
+            <span>每页</span>
+            <select id="pageSizeSelect">
+              <option value="20">20</option>
+              <option value="50">50</option>
+              <option value="100">100</option>
+            </select>
+          </label>
+          <span id="listInfo" class="list-info"></span>
+          <button id="selectPageBtn" type="button" class="btn-secondary toolbar-btn">全选当前页</button>
+        </div>
+        <div id="grid" class="grid"></div>
+
+        <div class="pager-bottom-wrap">
+          <div class="pager pager-bottom">
+            <button id="prevPageBtn" type="button" class="btn-secondary">‹</button>
+            <span id="pageInfo"></span>
+            <input id="pageJumpInput" type="number" min="1" placeholder="页" class="page-jump-input" />
+            <button id="nextPageBtn" type="button" class="btn-secondary">›</button>
+          </div>
+        </div>
+      </main>
+
+      <section class="detail panel">
+        <h2>详情预览</h2>
+        <div id="detailEmpty" class="empty">请选择一张图片</div>
+        <div id="detailContent" class="hidden">
+          <div id="previewWrap" class="preview-wrap" title="点击放大预览">
+            <img id="previewImage" alt="preview" />
+            <svg id="overlay"></svg>
+            <button id="fullscreenBtn" class="fullscreen-btn" type="button" aria-label="放大预览">⛶</button>
+          </div>
+          <div id="previewModal" class="preview-modal hidden">
+            <button id="previewModalClose" class="preview-modal-close" type="button" aria-label="关闭">✕</button>
+            <div class="preview-modal-content">
+              <div class="preview-modal-toolbar">
+                <button id="addBboxBtn" type="button" class="btn-secondary">+ 绘制</button>
+                <label id="modalClassWrap" class="modal-class-wrap hidden">
+                  <span>类别</span>
+                  <select id="modalClassSelect"></select>
+                </label>
+                <button id="deleteBboxBtn" type="button" class="danger hidden">删除选中</button>
+                <button id="saveBboxBtn" type="button" class="hidden">保存到标签</button>
+                <span id="modalBboxStatus" class="modal-status"></span>
+              </div>
+              <div class="preview-modal-stage">
+                <svg id="previewModalOverlay"></svg>
+              </div>
+            </div>
+          </div>
+          <div class="meta">
+            <div><strong>文件：</strong><span id="metaFilename"></span></div>
+            <div><strong>Split：</strong><span id="metaSplit"></span></div>
+            <div><strong>尺寸：</strong><span id="metaSize"></span></div>
+            <div><strong>标签：</strong><span id="metaLabel"></span></div>
+            <div><strong>BBox 数：</strong><span id="metaBoxCount"></span></div>
+          </div>
+          <div>
+            <h3 class="bbox-title">BBox 列表</h3>
+            <div id="bboxStatus" class="bbox-status"></div>
+            <div id="bboxList" class="bbox-list"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
